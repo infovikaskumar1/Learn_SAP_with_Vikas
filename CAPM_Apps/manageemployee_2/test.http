@@ -1,0 +1,162 @@
+
+###
+GET http://localhost:4004/manageemployee/Employees HTTP/1.1
+
+###
+POST http://localhost:4004/manageemployee/Employees HTTP/1.1
+Content-Type: application/json
+
+{
+      "employeeid": 103,
+      "firstName": "Test",
+      "lastName": "XYZ",
+      "fullName": "",
+      "email": "Sukla@gmail.com",
+      "phone": "7585858",
+      "designation": "Team Lead",
+      "salary": 100440.33,
+      "managerName": "Vikas",
+      "baseLocation": "Pune",
+      "projectName": "SAP-BTP-CAPM",
+      "joiningDate": "2023-05-01",
+      "empAddress_street": "8/8 East Mall",
+      "empAddress_city": "Kolkata",
+      "empAddress_postalCode": "676767",
+      "empAddress_state": "West Bengal",
+      "empAddress_country": "India",
+      "panNo":"123"
+    }
+
+###
+DELETE http://localhost:4004/manageemployee/Employees('00c44baf-002f-4548-b6a5-bc145ccdb46c')  HTTP/1.1
+
+###
+DELETE http://localhost:4004/manageemployee/EmployeeOrders('d79fa185-cb74-42b6-a8f8-55525d3517ee')  HTTP/1.1
+
+###
+PUT http://localhost:4004/manageemployee/Employees(103) HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh1",
+      "lastName": "Sukla",
+      "fullName": "Pratemesh Sukla",
+      "email": "Sukla@gmail.com",
+      "phone": "7585858",
+      "designation": "Team Lead",
+      "salary": 100440.33,
+      "managerName": "Vikas",
+      "baseLocation": "Pune",
+      "projectName": "SAP-BTP-CAPM",
+      "joiningDate": "2023-05-01"
+    }
+
+###
+PUT http://localhost:4004/manageemployee/Employees(103) HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh2"
+}
+
+###
+PATCH http://localhost:4004/manageemployee/Employees('00c44baf-002f-4548-b6a5-bc145ccdb46c') HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh4"
+}
+
+
+
+###
+POST http://localhost:4004/manageemployee/Employees HTTP/1.1
+Content-Type: application/json
+
+
+{
+      "employeeid": 103,
+      "firstName": "Pratemesh",
+      "lastName": "Sukla",
+      "fullName": "",
+      "email": "Sukla@gmail.com",
+      "phone": "7585858",
+      "designation": "Team Lead",
+      "salary": 100440.33,
+      "managerName": "Vikas",
+      "baseLocation": "Pune",
+      "projectName": "SAP-BTP-CAPM",
+      "joiningDate": "2023-05-01",
+      "empAddress_street": "8/8 East Mall",
+      "empAddress_city": "Kolkata",
+      "empAddress_postalCode": "676767",
+      "empAddress_state": "West Bengal",
+      "empAddress_country": "India",
+      "panNo":"hhghgh",
+      "empOrder": [
+            {
+      "orderID": 123,
+      "name": "Char",
+      "description": "White Chair",
+      "quantity": 15,
+      "pricePerQuantity": 20,
+      "totalPrice": 0,
+      "currency": "INR",
+      "orderDate": "2025-06-10",
+      "shipAddress_street": "8/8 east mall",
+      "shipAddress_city": "navi mumbai",
+      "shipAddress_postalCode": "234567",
+      "shipAddress_state": "Maharastra",
+      "shipAddress_country": "India"
+    },
+     {
+      "orderID": 124,
+      "name": "Char222",
+      "description": "White Chair",
+      "quantity": 14,
+      "pricePerQuantity": 3333,
+      "totalPrice": 0,
+      "currency": "INR",
+      "orderDate": "2025-06-10",
+      "shipAddress_street": "8/8 east mall",
+      "shipAddress_city": "navi mumbai",
+      "shipAddress_postalCode": "234567",
+      "shipAddress_state": "Maharastra",
+      "shipAddress_country": "India"
+    },
+    {
+      "orderID": 125,
+      "name": "Char2223",
+      "description": "White Chair Test",
+      "quantity": 34,
+      "pricePerQuantity": 330,
+      "totalPrice": 0,
+      "currency": "INR",
+      "orderDate": "2025-12-21",
+      "shipAddress_street": "8/8 east mall",
+      "shipAddress_city": "navi mumbai",
+      "shipAddress_postalCode": "234567",
+      "shipAddress_state": "Maharastra",
+      "shipAddress_country": "India"
+    }
+      ]
+    }
+
+###
+POST http://localhost:4004/manageemployee/changeLocation HTTP/1.1
+Content-Type: application/json
+    
+{
+      "ID": "b861f57e-1ad5-4701-9324-d60493b4b804",
+      "location": "Nashik1"
+}
+
+###
+POST http://localhost:4004/manageemployee/salaryIncrease HTTP/1.1
+Content-Type: application/json
+    
+{
+      "ID": "rtrtrt234",
+      "percentage": 10
+}
+

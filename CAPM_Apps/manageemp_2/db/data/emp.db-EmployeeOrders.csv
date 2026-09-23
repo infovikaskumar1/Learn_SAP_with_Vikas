@@ -1,0 +1,3 @@
+ID;orderID;name;description;quantity;pricePerQuantity;totalPrice;currency;orderDate;shipAddress_street;shipAddress_city;shipAddress_postalCode;shipAddress_state;shipAddress_country;employee_ID
+erfrrr;121;Pen;White Pen;10;100;1000;INR;2025-03-11;8/8 east mall;navi mumbai;234567;Maharastra;India;rtrtrt234
+4rrrrr;122;Char;White Chair;15;20;300;INR;2025-06-10;8/8 east mall;navi mumbai;234567;Maharastra;India;rtrtrt234

@@ -1,0 +1,164 @@
+_schema-version: 3.3.0
+ID: manageemployee
+description: A simple CAP project.
+version: 1.0.0
+modules:
+  - name: manageemployee-srv
+    type: nodejs
+    path: gen/srv
+    requires:
+      - name: manageemployee-db
+      - name: uaa_manageemployee
+      - name: manageemployee-logging
+    provides:
+      - name: srv-api
+        properties:
+          srv-url: ${default-url}
+    parameters:
+      buildpack: nodejs_buildpack
+      instances: 1
+    build-parameters:
+      builder: npm-ci
+  - name: manageemployee-db-deployer
+    type: hdb
+    path: gen/db
+    requires:
+      - name: manageemployee-db
+    parameters:
+      buildpack: nodejs_buildpack
+  - name: manageemployee-destination-content
+    type: com.sap.application.content
+    requires:
+      - name: manageemployee-destination-service
+        parameters:
+          content-target: true
+      - name: manageemployee_html_repo_host
+        parameters:
+          service-key:
+            name: manageemployee_html_repo_host-key
+      - name: uaa_manageemployee
+        parameters:
+          service-key:
+            name: uaa_manageemployee-key
+    parameters:
+      content:
+        instance:
+          destinations:
+            - Name: emp_manageemployee_html_repo_host
+              ServiceInstanceName: manageemployee-html5-app-host-service
+              ServiceKeyName: manageemployee_html_repo_host-key
+              sap.cloud.service: emp
+            - Authentication: OAuth2UserTokenExchange
+              Name: emp_uaa_manageemployee
+              ServiceInstanceName: manageemployee-xsuaa-service
+              ServiceKeyName: uaa_manageemployee-key
+              sap.cloud.service: emp
+          existing_destinations_policy: ignore
+    build-parameters:
+      no-source: true
+  - name: manageemployee-app-content
+    type: com.sap.application.content
+    path: .
+    requires:
+      - name: manageemployee_html_repo_host
+        parameters:
+          content-target: true
+    build-parameters:
+      build-result: resources
+      requires:
+        - artifacts:
+            - comsapempmanageui.zip
+          name: comsapempmanageui
+          target-path: resources/
+        - artifacts:
+            - comsapempmanagecustui.zip
+          name: comsapempmanagecustui
+          target-path: resources/
+  - name: comsapempmanageui
+    type: html5
+    path: app/empmanage_ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+  - name: comsapempmanagecustui
+    type: html5
+    path: app/empmanage_cust_ui
+    build-parameters:
+      build-result: dist
+      builder: custom
+      commands:
+        - npm install
+        - npm run build:cf
+      supported-platforms:
+        []
+resources:
+  - name: manageemployee-db
+    type: com.sap.xs.hdi-container
+    parameters:
+      config:
+        schema: employeeSCH
+      service: hana
+      service-name: employee-hdi
+      service-plan: hdi-shared
+  - name: manageemployee-destination-service
+    type: org.cloudfoundry.managed-service
+    parameters:
+      config:
+        HTML5Runtime_enabled: true
+        init_data:
+          instance:
+            destinations:
+              - Authentication: NoAuthentication
+                Name: ui5
+                ProxyType: Internet
+                Type: HTTP
+                URL: https://ui5.sap.com
+              - Authentication: NoAuthentication
+                HTML5.DynamicDestination: true
+                HTML5.ForwardAuthToken: true
+                Name: emp-srv-api
+                ProxyType: Internet
+                Type: HTTP
+                URL: ~{srv-api/srv-url}
+            existing_destinations_policy: update
+        version: 1.0.0
+      service: destination
+      service-name: manageemployee-destination-service
+      service-plan: lite
+    requires:
+      - name: srv-api
+  - name: manageemployee_html_repo_host
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: html5-apps-repo
+      service-name: manageemployee-html5-app-host-service
+      service-plan: app-host
+  - name: uaa_manageemployee
+    type: org.cloudfoundry.managed-service
+    parameters:
+      path: ./xs-security.json
+      service: xsuaa
+      service-name: manageemployee-xsuaa-service
+      service-plan: application
+      config:
+        xsappname: manageemployee-${org}-${space}
+        tenant-mode: dedicated
+  - name: manageemployee-logging
+    type: org.cloudfoundry.managed-service
+    parameters:
+      service: application-logs
+      service-plan: lite
+parameters:
+  deploy_mode: html5-repo
+  enable-parallel-deployments: true
+build-parameters:
+  before-all:
+    - builder: custom
+      commands:
+        - npm ci
+        - npx cds build --production

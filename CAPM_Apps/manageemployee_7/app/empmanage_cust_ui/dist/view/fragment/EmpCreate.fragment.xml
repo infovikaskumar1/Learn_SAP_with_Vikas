@@ -1,0 +1,146 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form"
+>
+    <Dialog title="Create Employee">
+        <f:SimpleForm
+            id="idEmpCreate"
+            editable="true"
+            layout="ResponsiveGridLayout"
+            labelSpanXL="3"
+            labelSpanL="3"
+            labelSpanM="3"
+            labelSpanS="12"
+            adjustLabelSpan="false"
+            emptySpanXL="4"
+            emptySpanL="4"
+            emptySpanM="4"
+            emptySpanS="0"
+            columnsXL="1"
+            columnsL="1"
+            columnsM="1"
+            singleContainerFullSize="false"
+        >
+            <f:content>
+                <Label
+                    text="Employee ID"
+                    required="true"
+                />
+                <Input value="{create>/employeeid}" />
+                <Label
+                    text="First Name"
+                    required="true"
+                />
+                <Input value="{create>/firstName}" change="onChangeFirstName"/>
+                <Label
+                    text="Last Name"
+                    required="true"
+                />
+                <Input value="{create>/lastName}" change="onChangeLastName"/>
+
+                <Label
+                    text="Full Name"
+                    required="true"
+                />
+                <Input value="{create>/fullName}" enabled="false"/>
+
+                <Label
+                    text="Email"
+                    required="true"
+                />
+                <Input value="{create>/email}" />
+                <Label
+                    text="Mobile No."
+                    required="true"
+                />
+                <Input value="{create>/phone}" />
+                <Label
+                    text="Salary"
+                    required="true"
+                />
+                <Input value="{create>/salary}" />
+                <Label
+                    text="Desigination"
+                    required="true"
+                />
+                <Input value="{create>/designation}" />
+                <Label
+                    text="Base Location"
+                    required="true"
+                />
+                <Input value="{create>/baseLocation}" />
+                <Label
+                    text="Manager Name"
+                    required="true"
+                />
+                <Input value="{create>/managerName}" />
+            </f:content>
+        </f:SimpleForm>
+        <Table
+            id="idTableEmpOrder"
+            items="{create>/orderItems}"
+        >
+            <headerToolbar>
+                <Toolbar>
+                    <ToolbarSpacer />
+                    <Button
+                        text="Add Order"
+                        press="onPressAddOrder"
+                        type="Ghost"
+                        icon="sap-icon://add"
+                    />
+                </Toolbar>
+            </headerToolbar>
+            <columns>
+                <Column>
+                    <Text text="ID" />
+                </Column>
+                <Column>
+                    <Text text="Name" />
+                </Column>
+                <Column>
+                    <Text text="Description" />
+                </Column>
+                <Column>
+                    <Text text="Order Quantity" />
+                </Column>
+                <Column>
+                    <Text text="Price per Qty." />
+                </Column>
+                <Column>
+                    <Text text="Total Price" />
+                </Column>
+                <Column width="10%">
+                    <Text text="" />
+                </Column>
+            </columns>
+            <ColumnListItem id="idOrderColumns">
+                <cells>
+                    <Input value="{create>orderID}" />
+                    <Input value="{create>name}" />
+                    <Input value="{create>description}" />
+                    <Input value="{create>quantity}" />
+                    <Input value="{create>pricePerQuantity}" change="onChangepricePerQuantity"/>
+                    <Input value="{create>totalPrice}" enabled="false"/>
+                    <Button
+                        icon="sap-icon://sys-cancel-2"
+                        press="onPressDeleteOrderCreate"
+                    />
+                </cells>
+            </ColumnListItem>
+        </Table>
+        <buttons>
+            <Button
+                text="Save"
+                type="Accept"
+                press="onPressSaveCsutomers"
+            />
+            <Button
+                text="Close"
+                type="Transparent"
+                press="onPressCloseSave"
+            />
+        </buttons>
+    </Dialog>
+</core:FragmentDefinition>

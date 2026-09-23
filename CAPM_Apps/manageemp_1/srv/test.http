@@ -1,0 +1,88 @@
+GET http://localhost:4004/odata/v4/employee/Employees HTTP/1.1
+
+###
+GET http://localhost:4004/manageemployee/Employees HTTP/1.1
+
+###
+POST http://localhost:4004/manageemployee/Employees HTTP/1.1
+Content-Type: application/json
+
+# {
+#       "employeeid": 103,
+#       "firstName": "Pratemesh",
+#       "lastName": "Sukla",
+#       "fullName": "Pratemesh Sukla",
+#       "email": "Sukla@gmail.com",
+#       "phone": "7585858",
+#       "designation": "Team Lead",
+#       "salary": 100440.33,
+#       "managerName": "Vikas",
+#       "baseLocation": "Pune",
+#       "projectName": "SAP-BTP-CAPM",
+#       "joiningDate": "2023-05-01",
+#       "empAddress": {
+#       "street": "8/8 East Mall",
+#       "city": "Kolkata",
+#       "postalCode": "676767",
+#       "state": "West Bengal",
+#       "country": "India"
+#       }
+#     }
+
+{
+      "employeeid": 103,
+      "firstName": "Pratemesh",
+      "lastName": "Sukla",
+      "fullName": "Pratemesh Sukla",
+      "email": "Sukla@gmail.com",
+      "phone": "7585858",
+      "designation": "Team Lead",
+      "salary": 100440.33,
+      "managerName": "Vikas",
+      "baseLocation": "Pune",
+      "projectName": "SAP-BTP-CAPM",
+      "joiningDate": "2023-05-01",
+      "empAddress_street": "8/8 East Mall",
+      "empAddress_city": "Kolkata",
+      "empAddress_postalCode": "676767",
+      "empAddress_state": "West Bengal",
+      "empAddress_country": "India"
+    }
+
+###
+DELETE http://localhost:4004/manageemployee/Employees(102)  HTTP/1.1
+
+###
+PUT http://localhost:4004/manageemployee/Employees(103) HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh1",
+      "lastName": "Sukla",
+      "fullName": "Pratemesh Sukla",
+      "email": "Sukla@gmail.com",
+      "phone": "7585858",
+      "designation": "Team Lead",
+      "salary": 100440.33,
+      "managerName": "Vikas",
+      "baseLocation": "Pune",
+      "projectName": "SAP-BTP-CAPM",
+      "joiningDate": "2023-05-01"
+    }
+
+###
+PUT http://localhost:4004/manageemployee/Employees(103) HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh2"
+}
+
+###
+PATCH http://localhost:4004/manageemployee/Employees(103) HTTP/1.1
+Content-Type: application/json
+
+{
+      "firstName": "Pratemesh4"
+}
+

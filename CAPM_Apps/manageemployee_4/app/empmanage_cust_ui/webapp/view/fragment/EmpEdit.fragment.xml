@@ -1,0 +1,50 @@
+<core:FragmentDefinition
+    xmlns:core="sap.ui.core"
+    xmlns="sap.m"
+    xmlns:f="sap.ui.layout.form">
+<Dialog title="Update Emp">
+    <f:SimpleForm
+        id="idEmpUpdate"
+        editable="true"
+        layout="ResponsiveGridLayout"
+        labelSpanXL="3"
+        labelSpanL="3"
+        labelSpanM="3"
+        labelSpanS="12"
+        adjustLabelSpan="false"
+        emptySpanXL="4"
+        emptySpanL="4"
+        emptySpanM="4"
+        emptySpanS="0"
+        columnsXL="1"
+        columnsL="1"
+        columnsM="1"
+        singleContainerFullSize="false">
+        <f:content>
+            <Label text="Employee ID"/>
+            <Input value="{employeeid}" enabled="false" id="idEmp"/>
+            <Label text="First Name" />
+            <Input value="{firstName}" id="idEmpFirstName"/>
+            <Label text="Last Name" />
+            <Input value="{lastName}" id="idEmpLastName"/>
+            <Label text="Email" />
+            <Input value="{email}" id="idEmpEmail"/>
+            <Label text="Mobile No." />
+            <Input value="{phone}" id="idEmpPhone"/>
+            <Label text="Salary" />
+            <Input value="{salary}" id="idEmpSalary"/>
+            <Label text="Desigination" />
+            <Input value="{designation}" id="idEmpDesigination"/>
+            <Label text="Base Location" />
+            <Input value="{baseLocation}" id="idEmpLocation"/>
+            <Label text="Manager Name" />
+            <Input value="{managerName}" id="idEmpMaName"/>  
+        </f:content>
+    </f:SimpleForm>
+
+    <buttons>
+        <Button text="Update" type="Accept" press="onPressUpdateEmp"/>
+        <Button text="Close" type="Transparent" press="onPressClose" />
+    </buttons>
+</Dialog>
+</core:FragmentDefinition>

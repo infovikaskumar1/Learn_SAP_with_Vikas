@@ -1,0 +1,59 @@
+<mvc:View controllerName="com.sap.empmanagecustui.controller.Landing"
+    xmlns:mvc="sap.ui.core.mvc"
+    xmlns="sap.m">
+    <Page id="page" title="{i18n>title}">
+        <content>
+            <Table id="idTableEmp" items="{path: '/Employees'}">
+                <headerToolbar>
+                    <Toolbar>
+                        <ToolbarSpacer />
+                        <Button text="Create" type="Accept" press="onPressCreateCustomers" />
+                        <Button text="Edit" type="Emphasized" press="onPressEditCustomers" />
+                    </Toolbar> 
+                </headerToolbar>
+                <columns>          
+                    <Column >
+                        <Text text="Emp ID" />
+                    </Column>
+                    <Column>
+                        <Text text="Full Name" />
+                    </Column>
+                    <Column width="15%">
+                        <Text text="Email" />
+                    </Column>
+                    <Column>
+                        <Text text="Mobile No." />
+                    </Column>
+                    <Column>
+                        <Text text="Salary" />
+                    </Column>
+                    <Column>
+                        <Text text="Desigination" />
+                    </Column>
+                    <Column>
+                        <Text text="Base Location" />
+                    </Column>
+                    <Column>
+                        <Text text="Manager Name" />
+                    </Column>
+                    <Column width="5%">
+                        <Text text="" />
+                    </Column>
+                </columns>
+                <ColumnListItem type="Navigation" press="onPressNavigate">
+                    <cells>
+                        <Text text="{employeeid}" />
+                        <Text text="{fullName}" />
+                        <Text text="{email}" />
+                        <Text text="{phone}" />
+                        <Text text="{salary}" />
+                        <Text text="{designation}" />
+                        <Text text="{baseLocation}" />
+                        <Text text="{managerName}" />
+                        <Button icon="sap-icon://sys-cancel-2" type="Reject" press="onPressDeleteCustomer"/>
+                    </cells>
+                </ColumnListItem>
+            </Table> 
+        </content>
+    </Page>
+</mvc:View>

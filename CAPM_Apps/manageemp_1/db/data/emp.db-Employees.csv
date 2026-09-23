@@ -1,0 +1,3 @@
+ID;employeeid;firstName;lastName;fullName;email;phone;designation;salary;managerName;baseLocation;projectName;joiningDate;empAddress_street;empAddress_city
+rtrtrt234;101;Vikas;Kumar;Vikas Kumar;vikas@gmail.com;65676567;Team Lead;100000.33;XYZ;Mumbai;SAP-BTP-CAPM; 2025-05-01;test street;test city
+dggddg34;102;Sagar;Kumar;Sagar Kumar;Sagar@gmail.com;346764;Consultant;120000.33;AAA;Kolkata;SAP-BTP-UI5; 2024-11-25;test street1;test city1
